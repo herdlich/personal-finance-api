@@ -45,7 +45,7 @@ personal_finance_api/
 │        └── 🧪 test_migrations.py
 ├── 📁 alembic/
 │    ├── 📁 versions/
-│    ├── 📄 env.py
+│    ├── ⚙️ env.py
 │    ├── 📄 README
 │    └── 🧩 script.py.mako
 ├── 📦 requirements.txt
