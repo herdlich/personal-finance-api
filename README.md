@@ -4,11 +4,11 @@ Personal Finance API is a backend project for managing personal finances. The pl
 The project is currently in the initial development stage. It is intended as a practical study of FastAPI, PostgreSQL, SQLAlchemy, Alembic, database transactions, and layered backend architecture.
 
 ## Roadmap
-- [ ] **_PostgreSQL_**;
-- [ ] **_SQLAlchemy_**;
-- [ ] **_Alembic_**;
-- [ ] **_Add account model:_** account_id, name, balance, created_at;
-- [ ] **_Add transaction model:_** transaction_id, name, amount, operation_type, account_id, category_id, created_at;
+- [x] **_PostgreSQL_**;
+- [x] **_SQLAlchemy_**;
+- [x] **_Alembic_**;
+- [x] **_Add account model:_** account_id, name, balance, created_at;
+- [x] **_Add transaction model:_** transaction_id, name, amount, operation_type, account_id, category_id, created_at;
 - [ ] **_Business-logic:_** cash inflow / outflow;
 - [ ] **_Pydantic-responses and FastAPI_**;
 - [ ] **_Delete transaction_**;
@@ -21,7 +21,7 @@ personal_finance_api/
 ├── 📁 src/
 │    └── 📁 app/
 │         ├── 📄 api.py
-│         ├── 📄 database.py
+│         ├── ⚙️ database.py
 │         ├── 📄 models.py
 │         ├── 📄 schemas.py
 │         ├── 📄 services.py
@@ -44,7 +44,11 @@ personal_finance_api/
 │        ├── 🧪 test_database.py
 │        └── 🧪 test_migrations.py
 ├── 📁 alembic/
-├── 📄 requirements.txt
-├── ⚙️ .env.example
+│    ├── 📁 versions/
+│    ├── 📄 env.py
+│    ├── 📄 README
+│    └── 🧩 script.py.mako
+├── 📦 requirements.txt
+├── 🔐 .env.example
 └── 📘 README.md
 ```
