@@ -14,6 +14,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 load_dotenv(PROJECT_ROOT / ".env")
 
 from src.app.database import Base
+from src.app import models
 
 config = context.config
 
