@@ -1,50 +1,33 @@
-from sqlalchemy import ForeignKey, Numeric, func
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
-from datetime import datetime
-from decimal import Decimal
+from sqlalchemy import create_engine
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from collections.abc import Generator
+from pathlib import Path
+from dotenv import load_dotenv
+import os
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+load_dotenv(PROJECT_ROOT / ".env")
+load_dotenv("DATABASE_URL")
+
+database_url = os.getenv("DATABASE_URL")
+if not database_url:
+    raise RuntimeError("No found DATABASE_URL in .env")
 
 
 class Base(DeclarativeBase):
     pass
 
 
-class Transaction(Base):
-    __tablename__ = "transactions"
+engine = create_engine(database_url)
 
-    transaction_id: Mapped[int] = mapped_column(primary_key=True)
-
-    name: Mapped[str]
-
-    amount: Mapped[Decimal] = mapped_column(Numeric(12, 2))
-
-    operation_type: Mapped[str]
-
-    account_id: Mapped[int] = mapped_column(
-        ForeignKey("accounts.account_id")
-    )
-
-    category_id: Mapped[int] = mapped_column(
-        ForeignKey("categories.category_id")
-    )
-
-    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+SessionFactory = sessionmaker(bind=engine)
 
 
-class Categories(Base):
-    __tablename__ = "categories"
+def get_session() -> Generator[sessionmaker, None, None]:
+    session = SessionFactory()
 
-    category_id: Mapped[int] = mapped_column(primary_key=True)
-
-    name: Mapped[str] = mapped_column(unique=True)
-
-
-class Accounts(Base):
-    __tablename__ = "accounts"
-
-    account_id: Mapped[int] = mapped_column(primary_key=True)
-
-    name: Mapped[str]
-
-    balance: Mapped[Decimal] = mapped_column(Numeric(12, 2))
-
-    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    try:
+        yield session
+    finally:
+        session.close()
