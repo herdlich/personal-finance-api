@@ -10,9 +10,9 @@ The project is currently in the initial development stage. It is intended as a p
 - [x] **_Add account model:_** account_id, name, balance, created_at;
 - [x] **_Add transaction model:_** transaction_id, name, amount, operation_type, account_id, category_id, created_at;
 - [x] **_Business-logic:_** cash inflow / outflow;
-- [ ] **_Pydantic-responses and FastAPI_**;
+- [x] **_Pydantic-responses and FastAPI_**;
 - [x] **_Delete transaction_**;
-- [ ] **_Filters and report_**;
+- [x] **_Filters and report_**;
 - [ ] **_Tests:_** models, database, service, api.
 
 ## Planned Project Structure
