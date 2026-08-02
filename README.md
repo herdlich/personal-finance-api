@@ -9,9 +9,9 @@ The project is currently in the initial development stage. It is intended as a p
 - [x] **_Alembic_**;
 - [x] **_Add account model:_** account_id, name, balance, created_at;
 - [x] **_Add transaction model:_** transaction_id, name, amount, operation_type, account_id, category_id, created_at;
-- [ ] **_Business-logic:_** cash inflow / outflow;
+- [x] **_Business-logic:_** cash inflow / outflow;
 - [ ] **_Pydantic-responses and FastAPI_**;
-- [ ] **_Delete transaction_**;
+- [x] **_Delete transaction_**;
 - [ ] **_Filters and report_**;
 - [ ] **_Tests:_** models, database, service, api.
 
