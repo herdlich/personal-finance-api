@@ -16,8 +16,15 @@ class TransactionCreate(BaseModel):
     category_id: int
 
 
-class BalanceUpdate(BaseModel):
-    account_id: int
-    balance_update_type: OperationType
-    amount: Decimal = Field(gt=0)
-    
+class CategoryCreate(BaseModel):
+    name: str
+
+
+class AccountCreate(BaseModel):
+    name: str
+
+
+class ReportSummaryResponse(BaseModel):
+    total_income: Decimal
+    total_expense: Decimal
+    net_balance: Decimal

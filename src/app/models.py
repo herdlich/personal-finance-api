@@ -17,13 +17,9 @@ class Transaction(Base):
 
     operation_type: Mapped[str]
 
-    account_id: Mapped[int] = mapped_column(
-        ForeignKey("accounts.account_id")
-    )
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.account_id"))
 
-    category_id: Mapped[int] = mapped_column(
-        ForeignKey("categories.category_id")
-    )
+    category_id: Mapped[int] = mapped_column(ForeignKey("categories.category_id"))
 
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
@@ -43,6 +39,11 @@ class Account(Base):
 
     name: Mapped[str]
 
-    balance: Mapped[Decimal] = mapped_column(Numeric(12, 2))
+    balance: Mapped[Decimal] = mapped_column(
+        Numeric(12, 2),
+        nullable=False,
+        default=Decimal("0.00"),
+        server_default="0.00",
+    )
 
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
