@@ -1,4 +1,4 @@
-from sqlalchemy import ForeignKey, Numeric, func
+from sqlalchemy import ForeignKey, Numeric, func, CheckConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 from datetime import datetime
 from decimal import Decimal
@@ -8,6 +8,17 @@ from src.app.database import Base
 
 class Transaction(Base):
     __tablename__ = "transactions"
+
+    __table_args__ = (
+        CheckConstraint(
+            "amount > 0",
+            name="ck_transactions_amount_positive"
+        ),
+        CheckConstraint(
+            "operation_type IN ('income', 'expense')",
+            name="ck_transactions_operation_type"
+        )
+    )
 
     transaction_id: Mapped[int] = mapped_column(primary_key=True)
 

@@ -5,10 +5,9 @@ from pathlib import Path
 from dotenv import load_dotenv
 import os
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 load_dotenv(PROJECT_ROOT / ".env")
-load_dotenv("DATABASE_URL")
 
 database_url = os.getenv("DATABASE_URL")
 if not database_url:
