@@ -9,7 +9,6 @@ from src.app.schemas import (
     TransactionCreate,
     CategoryCreate,
     AccountCreate,
-    ReportSummaryResponse,
 )
 
 
