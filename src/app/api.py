@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI
 
 from src.app.routers import reports, accounts, categories, transactions
 
