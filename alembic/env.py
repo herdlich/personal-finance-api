@@ -21,9 +21,16 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-database_url = os.getenv("DATABASE_URL")
+arguments = context.get_x_argument(as_dictionary=True)
+environmnent_key = (
+    "DATABASE_TEST_URL"
+    if arguments.get("db") == "test"
+    else "DATABASE_URL"
+)
+
+database_url = os.getenv(environmnent_key)
 if not database_url:
-    raise RuntimeError("No found DATABASE_URL in .env")
+    raise RuntimeError(f"{environmnent_key} no found in .env")
 
 target_metadata = Base.metadata
 
