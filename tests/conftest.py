@@ -32,6 +32,19 @@ def test_engine():
     engine.dispose()
 
 
+@pytest.fixture(scope="session")
+def migration_engine():
+    database_migration_test_url = os.getenv("DATABASE_MIGRATION_TEST_URL")
+    if not database_migration_test_url:
+        raise RuntimeError("No found DATABASE_MIGRATION_TEST_URL in .env")
+
+    engine = create_engine(database_migration_test_url)
+
+    yield engine
+
+    engine.dispose()
+
+
 @pytest.fixture()
 def db_session(test_engine):
     SessionFactory = sessionmaker(bind=test_engine)

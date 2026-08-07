@@ -22,15 +22,18 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 arguments = context.get_x_argument(as_dictionary=True)
-environmnent_key = (
-    "DATABASE_TEST_URL"
-    if arguments.get("db") == "test"
-    else "DATABASE_URL"
-)
 
-database_url = os.getenv(environmnent_key)
+db_mode = "db"
+if arguments.get(db_mode) == "test":
+    environment_key = "DATABASE_TEST_URL"
+elif arguments.get(db_mode) == "migration":
+    environment_key = "DATABASE_MIGRATION_TEST_URL"
+else:
+    environment_key = "DATABASE_URL"
+
+database_url = os.getenv(environment_key)
 if not database_url:
-    raise RuntimeError(f"{environmnent_key} no found in .env")
+    raise RuntimeError(f"{environment_key} no found in .env")
 
 target_metadata = Base.metadata
 
