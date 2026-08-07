@@ -38,7 +38,7 @@ The service allows users to create financial accounts and categories, record inc
 ## Project Structure
 
 ```text
-personal_finance_api/
+personal-finance-api/
 ├── 📁 alembic/
 │   ├── 📁 versions/                    # Alembic migration revisions
 │   └── ⚙️ env.py                       # Alembic environment configuration
