@@ -13,7 +13,7 @@ The project is currently in the initial development stage. It is intended as a p
 - [x] **_Pydantic-responses and FastAPI_**;
 - [x] **_Delete transaction_**;
 - [x] **_Filters and report_**;
-- [ ] **_Tests:_** models, database, service, api.
+- [x] **_Tests:_** models, database, service, api.
 
 ## Planned Project Structure
 ```text
