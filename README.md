@@ -41,15 +41,15 @@ The service allows users to create financial accounts and categories, record inc
 personal_finance_api/
 ├── 📁 alembic/
 │   ├── 📁 versions/                    # Alembic migration revisions
-│   └── ⚙️ env.py                      # Alembic environment configuration
+│   └── ⚙️ env.py                       # Alembic environment configuration
 ├── 📁 src/
 │   └── 📁 app/
 │       ├── 📁 routers/
 │       │   ├── 📄 __init__.py
-│       │   ├── 📄 accounts.py         # Account API endpoints
-│       │   ├── 📄 categories.py       # Category API endpoints
-│       │   ├── 📄 reports.py          # Financial report endpoints
-│       │   └── 📄 transactions.py     # Transaction API endpoints
+│       │   ├── 📄 accounts.py          # Account API endpoints
+│       │   ├── 📄 categories.py        # Category API endpoints
+│       │   ├── 📄 reports.py           # Financial report endpoints
+│       │   └── 📄 transactions.py      # Transaction API endpoints
 │       ├── 📄 api.py                   # FastAPI application and router registration
 │       ├── 📄 database.py              # SQLAlchemy engine, session factory, and Base
 │       ├── 📄 models.py                # SQLAlchemy ORM models
