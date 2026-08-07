@@ -115,7 +115,7 @@ def get_transaction(session: Session, transaction_id: int):
 def get_account(session: Session, account_id: int):
     account = session.get(models.Account, account_id)
     if not account:
-        raise RuntimeError("Transaction not found")
+        raise RuntimeError("Account not found")
 
     return account
 

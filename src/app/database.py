@@ -1,5 +1,5 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, sessionmaker, Session
 from collections.abc import Generator
 from pathlib import Path
 from dotenv import load_dotenv
@@ -23,7 +23,7 @@ engine = create_engine(database_url)
 SessionFactory = sessionmaker(bind=engine)
 
 
-def get_session() -> Generator[sessionmaker, None, None]:
+def get_session() -> Generator[Session, None, None]:
     session = SessionFactory()
 
     try:
